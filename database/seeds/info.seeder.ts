@@ -59,9 +59,10 @@ export default class InfoSeeder implements Seeder {
         await info_repo.upsert({
             id:       1,
             fullName: profile.display_name,
-            title:    profile.job_title,
+            title:    "Senior C++ Software Engineer | Technical Lead | Software Architect | C/C++, Windows System Programming, Embedded & Firmware | Full-Stack: Node.js, TypeScript, React, Angular | 21+ Years in Software Engineering",
             location: profile.location,
-            extra:    "English level: Upper-intermediate (B2)"
+            extra:    "English level: Upper-intermediate (B2)",
+            about:    "I build software across the engineering spectrum — from low-level C++ systems and embedded devices to complex full-stack and cross-platform products. I'm a Senior Software Engineer, hands-on Technical Lead and Software Architect combining technical depth, architectural thinking and business understanding with hands-on execution. Open to remote opportunities in C++ Software Engineering, Embedded Systems, Firmware Development, Software Architecture, and Full-Stack Engineering. Let's connect."
         }, ['id']);
 
         const contact_repo = dataSource.getRepository(InfoContact)

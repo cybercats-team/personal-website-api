@@ -32,6 +32,9 @@ export class Info {
 
   @OneToMany(() => InfoContact, (contact) => contact.info)
   contacts: InfoContact[];
+
+  @Column({ type: 'varchar', nullable: true })
+  about: string | null;
 }
 
 @Entity()
