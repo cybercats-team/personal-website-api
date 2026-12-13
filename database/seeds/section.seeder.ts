@@ -87,13 +87,15 @@ export default class SectionSeeder implements Seeder {
   }
 
   public async run(dataSource: DataSource, _: SeederFactoryManager): Promise<any> {
-    await dataSource.getRepository(SectionPoint).deleteAll()
-    await dataSource.getRepository(Section).deleteAll()
+    const cleanupObservables = [SectionPoint, Section].map(model => defer(async () =>
+      dataSource.getRepository(model).deleteAll()
+    ))
 
     const seedObservables = this.data.map((section, index) => defer(async () =>
       this.seedSection(dataSource, section, index + 1)
     ))
     
+    await lastValueFrom(concat(...cleanupObservables))    
     await lastValueFrom(concat(...seedObservables))    
   }
 }
