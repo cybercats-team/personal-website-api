@@ -19,6 +19,26 @@ type CompanyData = {
 export default class CareerSeeder implements Seeder {
   private data: CompanyData[] = [
     {
+      "company": "Independent Open Source Projects",
+      "timeline": "Oct 2026 - Dec 2026",
+      "projects": [
+        {
+          "summary": "Stacky — Open-source C++ library for embedded systems",
+          "role": "C++ Software Engineer",
+          "stack": "C++/GTest/Embedded C++",
+          "tasks": [
+            "Modern C++ and Embedded C++",
+            "Algorithms & Data Structures",
+            "Static Containers & Predictable Memory Usage",
+            "Resource-Constrained Systems",
+            "Modular Library Architecture",
+            "Reusable Firmware Components",
+            "Unit Testing & Technical Documentation"
+          ]
+        }
+      ]
+    },
+    {
       "company": "ApriorIT",
       "timeline": "Aug 2021 - Oct 2026",
       "projects": [
@@ -335,6 +355,10 @@ export default class CareerSeeder implements Seeder {
   }
 
   public async run(dataSource: DataSource, _: SeederFactoryManager): Promise<any> {
+    await dataSource.getRepository(ProjectTask).deleteAll()
+    await dataSource.getRepository(CompanyProject).deleteAll()
+    await dataSource.getRepository(Company).deleteAll()
+
     const seedObservables = this.data.map((company, index) => defer(async () =>
       this.seedCompany(dataSource, company, index + 1)
     ))
