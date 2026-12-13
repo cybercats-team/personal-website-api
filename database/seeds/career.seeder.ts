@@ -355,14 +355,15 @@ export default class CareerSeeder implements Seeder {
   }
 
   public async run(dataSource: DataSource, _: SeederFactoryManager): Promise<any> {
-    await dataSource.getRepository(ProjectTask).deleteAll()
-    await dataSource.getRepository(CompanyProject).deleteAll()
-    await dataSource.getRepository(Company).deleteAll()
-
+    const cleanupObservables = [ProjectTask, CompanyProject, Company].map(model => defer(async () =>
+      dataSource.getRepository(model).deleteAll()
+    ))
+    
     const seedObservables = this.data.map((company, index) => defer(async () =>
       this.seedCompany(dataSource, company, index + 1)
     ))
     
+    await lastValueFrom(concat(...cleanupObservables))
     await lastValueFrom(concat(...seedObservables))    
   }
 }
